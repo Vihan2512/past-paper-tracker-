@@ -21,6 +21,7 @@ export const IGCSE_SUBJECT_CATALOG: CatalogSubject[] = [
   { name: "Spanish - Foreign Language", code: "0530", category: "Languages" },
   { name: "Mandarin Chinese - Foreign Language", code: "0547", category: "Languages" },
   { name: "Arabic - Foreign Language", code: "0544", category: "Languages" },
+  { name: "Hindi as a Second Language", code: "0549", category: "Languages" },
 
   // Humanities & Social Sciences
   { name: "History", code: "0470", category: "Humanities & Social Sciences" },
@@ -29,7 +30,7 @@ export const IGCSE_SUBJECT_CATALOG: CatalogSubject[] = [
   { name: "Sociology", code: "0495", category: "Humanities & Social Sciences" },
   { name: "Global Perspectives", code: "0457", category: "Humanities & Social Sciences" },
   { name: "Economics", code: "0455", category: "Humanities & Social Sciences" },
-  { name: "Business Studies", code: "0450", category: "Humanities & Social Sciences" },
+  { name: "Business", code: "0450", category: "Humanities & Social Sciences" },
   { name: "Accounting", code: "0452", category: "Humanities & Social Sciences" },
   { name: "Travel and Tourism", code: "0471", category: "Humanities & Social Sciences" },
 
@@ -43,6 +44,7 @@ export const IGCSE_SUBJECT_CATALOG: CatalogSubject[] = [
 
   // Mathematics
   { name: "Mathematics", code: "0580", category: "Mathematics" },
+  { name: "International Mathematics", code: "0607", category: "Mathematics" },
   { name: "Additional Mathematics", code: "0606", category: "Mathematics" },
 
   // Computing, ICT & Design
