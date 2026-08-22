@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@import "@fontsource/baloo-2/500.css";
+@import "@fontsource/baloo-2/600.css";
+@import "@fontsource/baloo-2/700.css";
+@import "@fontsource/baloo-2/800.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@theme {
+  --font-display: "Baloo 2", "Inter", ui-sans-serif, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, sans-serif;
+
+  --color-brand-blue: #3355fb;
+  --color-brand-blue-dark: #2340d6;
+  --color-brand-navy: #0f1a3c;
+  --color-brand-orange: #f5a524;
+  --color-brand-pink: #ef3d6a;
+  --color-brand-teal: #10b981;
+  --color-brand-yellow: #fbbf24;
+  --color-brand-bg: #f2f4fd;
+  --color-brand-bg-soft: #eef1fb;
+  --color-brand-muted: #8b93ab;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-navy);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7cdea;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a9b1de;
+}
