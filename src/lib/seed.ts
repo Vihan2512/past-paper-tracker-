@@ -51,17 +51,27 @@ export function placeholderSyllabus(subjectId: string): SyllabusTopic[] {
   });
 }
 
-// Builds the syllabus topic checklist for a subject: real Cambridge topic lists where we
-// have them (keyed by syllabus code, see syllabusContent.ts), falling back to a generic
-// placeholder otherwise. Real syllabus sources only give a flat topic list (no sub-topic
-// detail), so those subjects render as a single level of checkable topics.
+// Builds the syllabus topic checklist for a subject: real Cambridge topic + sub-topic lists
+// where we have them (keyed by syllabus code, see syllabusContent.ts), falling back to a
+// generic placeholder otherwise.
 export function buildSyllabusTopics(subject: Pick<Subject, "id" | "code">): SyllabusTopic[] {
   const topics = SYLLABUS_TOPICS_BY_CODE[subject.code];
   if (!topics) return placeholderSyllabus(subject.id);
-  return topics.map((title, i) => ({
-    id: `${subject.id}-${i + 1}`,
-    code: String(i + 1),
-    title,
-    completed: false,
-  }));
+  return topics.map((topic, i) => {
+    const n = i + 1;
+    return {
+      id: `${subject.id}-${n}`,
+      code: String(n),
+      title: topic.title,
+      completed: false,
+      children: topic.subtopics?.length
+        ? topic.subtopics.map((title, j) => ({
+            id: `${subject.id}-${n}-${j + 1}`,
+            code: `${n}.${j + 1}`,
+            title,
+            completed: false,
+          }))
+        : undefined,
+    };
+  });
 }

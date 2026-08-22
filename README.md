@@ -33,9 +33,8 @@ npm run lint       # oxlint
   - `performance` — filterable score-trend dashboard
   - `log-paper` — log a new past paper attempt (with an optional timer)
   - `subjects` — manage subjects, papers, and target scores
-  - `syllabus` — topic checklist with per-subject progress (nests sub-topics where the
-    source data has them; a cascading-checkbox parent/child model is supported by the
-    component even where the current data is flat)
+  - `syllabus` — nested topic/sub-topic checklist with per-subject progress and cascading
+    parent/child checking (checking a topic checks all its sub-topics)
   - `history` — full paper history with filters, per-subject progress charts, and a detail view
   - `planner` — Day / Week / Month calendar with tasks, priorities, and quick-add
   - `feedback` — a simple feedback form
@@ -61,21 +60,24 @@ to `localStorage` via `AppDataContext` (`src/context/AppDataContext.tsx`). This 
 app fully functional standalone and makes it straightforward to swap in a real backend/auth
 layer later without touching the UI.
 
-Syllabus topics (`src/lib/syllabusContent.ts`) are real Cambridge IGCSE topic lists, keyed by
-syllabus code, for all 35 subjects in the onboarding catalogue — sourced from a Cambridge
-International-based syllabus overview supplied by the user (not fetched live; this sandbox's
-network policy blocks cambridgeinternational.org outright). That source gives a flat topic list
-per subject (no sub-topic breakdown), so those subjects render as a single level of checkable
-topics; the checklist component (`SyllabusTopicRow`) still supports nested sub-topics with
-cascading parent/child checking wherever deeper data is supplied. A subject with no code match
-(e.g. a custom subject added during onboarding) falls back to a generic `Topic 1 / Subtopic 1.1`
-placeholder (`src/lib/seed.ts`, `buildSyllabusTopics`).
+Syllabus topics and sub-topics (`src/lib/syllabusContent.ts`) are keyed by syllabus code, for
+all 35 subjects in the onboarding catalogue. Top-level topics were transcribed from a
+Cambridge-International-based syllabus overview supplied by the user; sub-topics were compiled
+from general knowledge of the Cambridge IGCSE syllabuses and spot-checked against web search
+snippets, **not** copied verbatim from an official PDF — every syllabus/revision site tested
+from this sandbox (cambridgeinternational.org, Wikipedia, Save My Exams, ZNotes,
+PhysicsAndMathsTutor, aiisgambia.org, and others) is blocked by the network egress policy, so
+nothing here has been checked line-by-line against a live official document. Verify against the
+current syllabus for your exact exam session before relying on the exact wording. A subject with
+no code match (e.g. a custom subject added during onboarding) falls back to a generic
+`Topic 1 / Subtopic 1.1` placeholder (`src/lib/seed.ts`, `buildSyllabusTopics`).
 
 ## Known gaps / next steps
 
 - **Real Google OAuth + accounts backend** — registration/login are currently mocked
   client-side (see above).
-- **Sub-topic-level syllabus detail** — the current syllabus content is topic-level only (see
-  above); deeper sub-topic breakdowns can be added per subject when available.
+- **Syllabus sub-topic accuracy** — compiled from general knowledge + partial web search
+  validation rather than an official document (see above); worth checking against the current
+  syllabus for subjects you rely on, especially the less common electives.
 - The onboarding subject catalogue and its syllabus codes are a curated list, not pulled from
   an authoritative source — worth double-checking codes for subjects you rely on.
