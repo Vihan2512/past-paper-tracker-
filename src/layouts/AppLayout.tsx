@@ -26,7 +26,7 @@ export default function AppLayout() {
           >
             <Menu className="h-5 w-5" />
           </button>
-          <span className="font-display font-bold text-brand-navy">PastPaperTracker</span>
+          <span className="font-display font-bold text-brand-navy">Papertrail</span>
           <div className="w-10" />
         </div>
         <main className="flex-1 min-w-0 p-4 sm:p-8">

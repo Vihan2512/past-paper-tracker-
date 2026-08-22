@@ -19,6 +19,7 @@ export interface Subject {
   syllabusEnd: number;
   color: string; // accent color for charts
   papers: PaperConfig[];
+  examYears: number[]; // exam years the student is preparing past papers for
 }
 
 export interface WrongQuestion {

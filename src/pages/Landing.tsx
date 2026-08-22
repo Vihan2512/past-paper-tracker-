@@ -23,7 +23,7 @@ export default function Landing() {
           <Link to="/" className="flex items-center gap-2.5">
             <img src="/jellyfish.svg" alt="" className="h-10 w-10" />
             <span className="font-display font-extrabold text-xl text-brand-navy tracking-tight">
-              PastpaperTracker
+              Papertrail
             </span>
           </Link>
           <nav className="hidden md:flex items-center gap-10 font-display font-bold text-brand-navy">
@@ -34,10 +34,10 @@ export default function Landing() {
             ))}
           </nav>
           <Link
-            to="/app/performance"
+            to="/register"
             className="rounded-full bg-brand-blue px-6 py-2.5 font-display font-bold text-white shadow-lg shadow-brand-blue/30 hover:bg-brand-blue-dark transition-colors"
           >
-            Login
+            Register
           </Link>
         </div>
       </header>
@@ -93,7 +93,7 @@ export default function Landing() {
             across Cambridge, Edexcel &amp; AQA.
           </p>
           <Link
-            to="/app/performance"
+            to="/register"
             className="mt-9 inline-block rounded-full bg-brand-blue px-10 py-4 font-display font-bold text-lg text-white shadow-xl shadow-brand-blue/30 hover:bg-brand-blue-dark transition-colors"
           >
             Get Started
@@ -254,7 +254,7 @@ export default function Landing() {
         </div>
 
         <Link
-          to="/app/performance"
+          to="/register"
           className="mt-16 inline-flex items-center gap-2 rounded-full bg-brand-blue px-9 py-4 font-display font-bold text-lg text-white shadow-xl shadow-brand-blue/30 hover:bg-brand-blue-dark transition-colors"
         >
           Start Tracking Now <ArrowRight className="h-5 w-5" />
@@ -262,7 +262,7 @@ export default function Landing() {
       </section>
 
       <footer className="border-t border-slate-100 px-6 py-8 text-center text-sm text-slate-400" id="pricing">
-        © {new Date().getFullYear()} PastpaperTracker. All rights reserved.
+        © {new Date().getFullYear()} Papertrail. All rights reserved.
       </footer>
     </div>
   );

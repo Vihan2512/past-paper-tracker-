@@ -8,9 +8,10 @@ import {
   CalendarDays,
   MessageSquare,
   CircleUserRound,
-  Clock as TrialClock,
+  LogOut,
 } from "lucide-react";
 import clsx from "clsx";
+import { useAuth } from "../context/AuthContext";
 
 const NAV_ITEMS = [
   { to: "/app/performance", label: "Performance", icon: LayoutDashboard },
@@ -30,6 +31,9 @@ export default function Sidebar({
   mobile?: boolean;
   onClose?: () => void;
 }) {
+  const { account, logout } = useAuth();
+  const initial = account?.name?.[0]?.toUpperCase() ?? account?.email?.[0]?.toUpperCase() ?? "U";
+
   return (
     <aside
       className={clsx(
@@ -44,7 +48,7 @@ export default function Sidebar({
       >
         <img src="/jellyfish.svg" alt="" className="h-9 w-9" />
         <span className="font-display font-bold text-lg text-brand-navy tracking-tight">
-          PastPaperTracker
+          Papertrail
         </span>
       </NavLink>
 
@@ -69,13 +73,21 @@ export default function Sidebar({
         ))}
       </nav>
 
-      <div className="relative overflow-hidden rounded-2xl bg-brand-blue p-4 text-white mt-4">
-        <div className="absolute -right-4 -bottom-6 h-20 w-20 rounded-full bg-white/10" />
-        <div className="relative flex items-center gap-2 font-bold text-sm">
-          <TrialClock className="h-4 w-4" />
-          7-Day Free Trial
+      <div className="flex items-center gap-3 rounded-2xl border border-slate-100 p-3 mt-4">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-blue font-display font-bold text-white">
+          {initial}
         </div>
-        <p className="relative text-xs text-white/80 mt-1">Log a paper to start your trial</p>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-bold text-brand-navy">{account?.name || "Your account"}</p>
+          <p className="truncate text-xs text-slate-400">{account?.email}</p>
+        </div>
+        <button
+          onClick={logout}
+          aria-label="Log out"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-500 transition-colors"
+        >
+          <LogOut className="h-4 w-4" />
+        </button>
       </div>
     </aside>
   );

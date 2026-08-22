@@ -109,6 +109,12 @@ export default function ManageSubjects() {
                 )}
               </div>
 
+              {s.examYears.length > 0 && (
+                <p className="mt-2 text-xs font-semibold text-slate-400">
+                  Exam years: {s.examYears.join(", ")}
+                </p>
+              )}
+
               <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4">
                 <span className="text-sm text-slate-400 font-medium">Configure papers &amp; targets</span>
                 <button

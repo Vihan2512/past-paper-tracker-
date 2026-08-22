@@ -1,7 +1,7 @@
 import type { PaperConfig, Subject, SyllabusTopic } from "./types";
 import { makeId } from "./storage";
 
-function genericPapers(): PaperConfig[] {
+export function genericPapers(): PaperConfig[] {
   return [
     { id: makeId(), label: "Paper 1", marks: 75, selected: false, targetScore: null },
     { id: makeId(), label: "Paper 2", marks: 75, selected: false, targetScore: null },
@@ -10,7 +10,7 @@ function genericPapers(): PaperConfig[] {
   ];
 }
 
-export const SUBJECT_SEED: Omit<Subject, "papers">[] = [
+export const SUBJECT_SEED: Omit<Subject, "papers" | "examYears">[] = [
   { id: "geography", name: "Geography", code: "0460", board: "Cambridge", level: "IGCSE", syllabusStart: 2027, syllabusEnd: 2029, color: "#3355fb" },
   { id: "physics", name: "Physics", code: "0625", board: "Cambridge", level: "IGCSE", syllabusStart: 2026, syllabusEnd: 2028, color: "#ef3d6a" },
   { id: "biology", name: "Biology", code: "0610", board: "Cambridge", level: "IGCSE", syllabusStart: 2026, syllabusEnd: 2028, color: "#10b981" },
@@ -24,7 +24,7 @@ export const SUBJECT_SEED: Omit<Subject, "papers">[] = [
 ];
 
 export function seedSubjects(): Subject[] {
-  return SUBJECT_SEED.map((s) => ({ ...s, papers: genericPapers() }));
+  return SUBJECT_SEED.map((s) => ({ ...s, papers: genericPapers(), examYears: [] }));
 }
 
 // Generic placeholder syllabus (topics/subtopics) until real syllabus data is supplied.

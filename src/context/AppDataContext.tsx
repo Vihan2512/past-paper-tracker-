@@ -1,14 +1,15 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { LoggedPaper, PlannerTask, Profile, Subject, SyllabusTopic } from "../lib/types";
 import { loadState, saveState, makeId } from "../lib/storage";
-import { seedSubjects, seedSyllabus } from "../lib/seed";
+import { seedSyllabus } from "../lib/seed";
 
 interface AppDataValue {
   subjects: Subject[];
-  addSubject: (s: Omit<Subject, "id" | "papers">) => void;
+  addSubject: (s: Omit<Subject, "id" | "papers" | "examYears">) => void;
   removeSubject: (id: string) => void;
   updateSubjectPapers: (subjectId: string, papers: Subject["papers"]) => void;
   updateSubjectSyllabusYears: (subjectId: string, start: number, end: number) => void;
+  setSubjectsFromOnboarding: (subjects: Subject[]) => void;
 
   loggedPapers: LoggedPaper[];
   addLoggedPaper: (p: Omit<LoggedPaper, "id">) => void;
@@ -76,7 +77,7 @@ const defaultProfile: Profile = {
 };
 
 export function AppDataProvider({ children }: { children: ReactNode }) {
-  const [subjects, setSubjects] = useState<Subject[]>(() => loadState("subjects", seedSubjects()));
+  const [subjects, setSubjects] = useState<Subject[]>(() => loadState("subjects", [] as Subject[]));
   const [loggedPapers, setLoggedPapers] = useState<LoggedPaper[]>(() => loadState("loggedPapers", []));
   const [tasks, setTasks] = useState<PlannerTask[]>(() => loadState("tasks", []));
   const [syllabus, setSyllabus] = useState<Record<string, SyllabusTopic[]>>(() =>
@@ -94,7 +95,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     () => ({
       subjects,
       addSubject: (s) =>
-        setSubjects((prev) => [...prev, { ...s, id: makeId(), papers: [] }]),
+        setSubjects((prev) => [...prev, { ...s, id: makeId(), papers: [], examYears: [] }]),
       removeSubject: (id) => setSubjects((prev) => prev.filter((s) => s.id !== id)),
       updateSubjectPapers: (subjectId, papers) =>
         setSubjects((prev) => prev.map((s) => (s.id === subjectId ? { ...s, papers } : s))),
@@ -102,6 +103,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         setSubjects((prev) =>
           prev.map((s) => (s.id === subjectId ? { ...s, syllabusStart: start, syllabusEnd: end } : s))
         ),
+      setSubjectsFromOnboarding: (newSubjects) => setSubjects(newSubjects),
 
       loggedPapers,
       addLoggedPaper: (p) => setLoggedPapers((prev) => [...prev, { ...p, id: makeId() }]),
