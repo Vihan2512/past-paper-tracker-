@@ -1,5 +1,6 @@
 import type { PaperConfig, Subject, SyllabusTopic } from "./types";
 import { makeId } from "./storage";
+import { SYLLABUS_TOPICS_BY_CODE } from "./syllabusContent";
 
 export function genericPapers(): PaperConfig[] {
   return [
@@ -27,8 +28,9 @@ export function seedSubjects(): Subject[] {
   return SUBJECT_SEED.map((s) => ({ ...s, papers: genericPapers(), examYears: [] }));
 }
 
-// Generic placeholder syllabus (topics/subtopics) until real syllabus data is supplied.
-export function seedSyllabus(subjectId: string): SyllabusTopic[] {
+// Generic placeholder syllabus (topics/subtopics) for subjects with no real syllabus data
+// yet (e.g. a custom subject added during onboarding).
+export function placeholderSyllabus(subjectId: string): SyllabusTopic[] {
   return Array.from({ length: 6 }).map((_, i) => {
     const n = i + 1;
     return {
@@ -47,4 +49,19 @@ export function seedSyllabus(subjectId: string): SyllabusTopic[] {
       }),
     };
   });
+}
+
+// Builds the syllabus topic checklist for a subject: real Cambridge topic lists where we
+// have them (keyed by syllabus code, see syllabusContent.ts), falling back to a generic
+// placeholder otherwise. Real syllabus sources only give a flat topic list (no sub-topic
+// detail), so those subjects render as a single level of checkable topics.
+export function buildSyllabusTopics(subject: Pick<Subject, "id" | "code">): SyllabusTopic[] {
+  const topics = SYLLABUS_TOPICS_BY_CODE[subject.code];
+  if (!topics) return placeholderSyllabus(subject.id);
+  return topics.map((title, i) => ({
+    id: `${subject.id}-${i + 1}`,
+    code: String(i + 1),
+    title,
+    completed: false,
+  }));
 }

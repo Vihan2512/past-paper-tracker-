@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { LoggedPaper, PlannerTask, Profile, Subject, SyllabusTopic } from "../lib/types";
 import { loadState, saveState, makeId } from "../lib/storage";
-import { seedSyllabus } from "../lib/seed";
+import { buildSyllabusTopics } from "../lib/seed";
 
 interface AppDataValue {
   subjects: Subject[];
@@ -120,7 +120,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       syllabus,
       toggleTopic: (subjectId, topicId) =>
         setSyllabus((prev) => {
-          const tree = prev[subjectId] ?? seedSyllabus(subjectId);
+          const subject = subjects.find((s) => s.id === subjectId);
+          const tree = prev[subjectId] ?? (subject ? buildSyllabusTopics(subject) : []);
           return { ...prev, [subjectId]: toggleInTree(tree, topicId) };
         }),
 
@@ -141,7 +142,7 @@ export function useAppData() {
 
 export function getSyllabusFor(
   syllabus: Record<string, SyllabusTopic[]>,
-  subjectId: string
+  subject: Subject
 ): SyllabusTopic[] {
-  return syllabus[subjectId] ?? seedSyllabus(subjectId);
+  return syllabus[subject.id] ?? buildSyllabusTopics(subject);
 }

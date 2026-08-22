@@ -7,7 +7,7 @@ export default function Syllabus() {
   const { subjects, syllabus, toggleTopic } = useAppData();
   const [subjectId, setSubjectId] = useState("");
   const subject = subjects.find((s) => s.id === subjectId);
-  const topics = subject ? getSyllabusFor(syllabus, subject.id) : [];
+  const topics = subject ? getSyllabusFor(syllabus, subject) : [];
 
   const completedCount = topics.filter((t) => t.completed).length;
   const pct = topics.length ? Math.round((completedCount / topics.length) * 100) : 0;

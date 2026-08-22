@@ -33,7 +33,9 @@ npm run lint       # oxlint
   - `performance` — filterable score-trend dashboard
   - `log-paper` — log a new past paper attempt (with an optional timer)
   - `subjects` — manage subjects, papers, and target scores
-  - `syllabus` — nested, cascading topic checklist with per-subject progress
+  - `syllabus` — topic checklist with per-subject progress (nests sub-topics where the
+    source data has them; a cascading-checkbox parent/child model is supported by the
+    component even where the current data is flat)
   - `history` — full paper history with filters, per-subject progress charts, and a detail view
   - `planner` — Day / Week / Month calendar with tasks, priorities, and quick-add
   - `feedback` — a simple feedback form
@@ -59,14 +61,21 @@ to `localStorage` via `AppDataContext` (`src/context/AppDataContext.tsx`). This 
 app fully functional standalone and makes it straightforward to swap in a real backend/auth
 layer later without touching the UI.
 
-Syllabus topic trees are currently generic placeholders (`Topic 1`, `Subtopic 1.1`, ...) pending
-real syllabus content.
+Syllabus topics (`src/lib/syllabusContent.ts`) are real Cambridge IGCSE topic lists, keyed by
+syllabus code, for all 35 subjects in the onboarding catalogue — sourced from a Cambridge
+International-based syllabus overview supplied by the user (not fetched live; this sandbox's
+network policy blocks cambridgeinternational.org outright). That source gives a flat topic list
+per subject (no sub-topic breakdown), so those subjects render as a single level of checkable
+topics; the checklist component (`SyllabusTopicRow`) still supports nested sub-topics with
+cascading parent/child checking wherever deeper data is supplied. A subject with no code match
+(e.g. a custom subject added during onboarding) falls back to a generic `Topic 1 / Subtopic 1.1`
+placeholder (`src/lib/seed.ts`, `buildSyllabusTopics`).
 
 ## Known gaps / next steps
 
 - **Real Google OAuth + accounts backend** — registration/login are currently mocked
   client-side (see above).
-- **Real syllabus content** (topics/subtopics per subject) still needs to be wired in to
-  replace the placeholder topic trees.
+- **Sub-topic-level syllabus detail** — the current syllabus content is topic-level only (see
+  above); deeper sub-topic breakdowns can be added per subject when available.
 - The onboarding subject catalogue and its syllabus codes are a curated list, not pulled from
   an authoritative source — worth double-checking codes for subjects you rely on.
