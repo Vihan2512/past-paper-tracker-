@@ -1,14 +1,20 @@
 import type { PaperConfig, Subject, SyllabusTopic } from "./types";
 import { makeId } from "./storage";
 import { SYLLABUS_TOPICS_BY_CODE } from "./syllabusContent";
+import { PAPERS_BY_CODE, genericPaperSeeds } from "./paperStructures";
 
+// Kept for anywhere that still wants a subject-agnostic placeholder (e.g. before a code is
+// known). Prefer papersForSubject() once a subject's code is available.
 export function genericPapers(): PaperConfig[] {
-  return [
-    { id: makeId(), label: "Paper 1", marks: 75, selected: false, targetScore: null },
-    { id: makeId(), label: "Paper 2", marks: 75, selected: false, targetScore: null },
-    { id: makeId(), label: "Component 3", marks: 60, selected: false, targetScore: null },
-    { id: makeId(), label: "Paper 4", marks: 60, selected: false, targetScore: null },
-  ];
+  return genericPaperSeeds().map((p) => ({ ...p, id: makeId(), selected: false, targetScore: null }));
+}
+
+// Builds the real Cambridge paper/component list for a subject's syllabus code (see
+// paperStructures.ts), falling back to a generic Paper 1/2/Component 3/Paper 4 placeholder
+// for a code with no real data (e.g. a custom subject added during onboarding).
+export function papersForSubject(code: string): PaperConfig[] {
+  const seeds = PAPERS_BY_CODE[code] ?? genericPaperSeeds();
+  return seeds.map((p) => ({ ...p, id: makeId(), selected: false, targetScore: null }));
 }
 
 export const SUBJECT_SEED: Omit<Subject, "papers" | "examYears">[] = [
@@ -25,7 +31,7 @@ export const SUBJECT_SEED: Omit<Subject, "papers" | "examYears">[] = [
 ];
 
 export function seedSubjects(): Subject[] {
-  return SUBJECT_SEED.map((s) => ({ ...s, papers: genericPapers(), examYears: [] }));
+  return SUBJECT_SEED.map((s) => ({ ...s, papers: papersForSubject(s.code), examYears: [] }));
 }
 
 // Generic placeholder syllabus (topics/subtopics) for subjects with no real syllabus data

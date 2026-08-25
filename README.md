@@ -72,12 +72,23 @@ current syllabus for your exact exam session before relying on the exact wording
 no code match (e.g. a custom subject added during onboarding) falls back to a generic
 `Topic 1 / Subtopic 1.1` placeholder (`src/lib/seed.ts`, `buildSyllabusTopics`).
 
+Papers/components (`src/lib/paperStructures.ts`) are also real per subject, keyed by syllabus
+code, for all 35 subjects — e.g. the three single sciences get their actual 6-paper Core/
+Extended/Practical structure (Papers 1–4 MCQ/Theory split by tier, Paper 5 Practical Test,
+Paper 6 Alternative to Practical) instead of a generic placeholder, and foreign languages get
+their real 4-skill Listening/Reading/Speaking/Writing papers. Same sourcing caveat as the
+syllabus content above: compiled from general knowledge and spot-checked against web search
+snippets (e.g. Business 0450's Paper 1/2 split, Geography 0460 and History 0470's Core/
+Extended + coursework-or-alternative structure), not verified against an official document. A
+subject with no code match falls back to a generic Paper 1/2/Component 3/Paper 4 placeholder
+(`genericPaperSeeds`).
+
 ## Known gaps / next steps
 
 - **Real Google OAuth + accounts backend** — registration/login are currently mocked
   client-side (see above).
-- **Syllabus sub-topic accuracy** — compiled from general knowledge + partial web search
-  validation rather than an official document (see above); worth checking against the current
-  syllabus for subjects you rely on, especially the less common electives.
+- **Syllabus sub-topic and paper-structure accuracy** — both compiled from general knowledge +
+  partial web search validation rather than an official document (see above); worth checking
+  against the current syllabus for subjects you rely on, especially the less common electives.
 - The onboarding subject catalogue and its syllabus codes are a curated list, not pulled from
   an authoritative source — worth double-checking codes for subjects you rely on.

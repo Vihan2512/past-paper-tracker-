@@ -5,7 +5,7 @@ import OnboardingShell from "../../components/onboarding/OnboardingShell";
 import { useAppData } from "../../context/AppDataContext";
 import { useAuth } from "../../context/AuthContext";
 import { loadState, makeId } from "../../lib/storage";
-import { genericPapers } from "../../lib/seed";
+import { papersForSubject } from "../../lib/seed";
 import type { CatalogSubject } from "../../lib/igcseSubjects";
 import type { PaperConfig, Subject } from "../../lib/types";
 
@@ -37,7 +37,7 @@ export default function ChoosePapers() {
     if (picked.length === 0) return [];
     return picked.map((subject, i) => ({
       subject,
-      papers: genericPapers(),
+      papers: papersForSubject(subject.code),
       open: i === 0,
     }));
   });

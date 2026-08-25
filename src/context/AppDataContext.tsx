@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { LoggedPaper, PlannerTask, Profile, Subject, SyllabusTopic } from "../lib/types";
 import { loadState, saveState, makeId } from "../lib/storage";
-import { buildSyllabusTopics } from "../lib/seed";
+import { buildSyllabusTopics, papersForSubject } from "../lib/seed";
 
 interface AppDataValue {
   subjects: Subject[];
@@ -95,7 +95,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     () => ({
       subjects,
       addSubject: (s) =>
-        setSubjects((prev) => [...prev, { ...s, id: makeId(), papers: [], examYears: [] }]),
+        setSubjects((prev) => [...prev, { ...s, id: makeId(), papers: papersForSubject(s.code), examYears: [] }]),
       removeSubject: (id) => setSubjects((prev) => prev.filter((s) => s.id !== id)),
       updateSubjectPapers: (subjectId, papers) =>
         setSubjects((prev) => prev.map((s) => (s.id === subjectId ? { ...s, papers } : s))),
