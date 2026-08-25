@@ -1,11 +1,13 @@
-import { CheckCircle2, FileText, Plus, SquareArrowOutUpRight, X } from "lucide-react";
+import { CheckCircle2, FileText, FileX, Plus, SquareArrowOutUpRight, X } from "lucide-react";
 import type { GridColumn, GridSession } from "../../lib/pastPapersGrid";
+import type { PaperDocumentLinks } from "../../lib/paperDocuments";
 
 export default function PaperCellModal({
   subjectName,
   column,
   session,
   year,
+  documents,
   onClose,
   onLog,
 }: {
@@ -13,6 +15,7 @@ export default function PaperCellModal({
   column: GridColumn;
   session: GridSession;
   year: number;
+  documents?: PaperDocumentLinks;
   onClose: () => void;
   onLog: () => void;
 }) {
@@ -40,18 +43,40 @@ export default function PaperCellModal({
         </div>
 
         <div className="space-y-2 px-6">
-          {/* Document links are placeholders until real question paper / mark scheme
-              files or URLs are wired in - intentionally inert for now. */}
-          <button className="flex w-full items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 text-left transition-colors hover:border-rose-200 hover:bg-rose-50">
-            <FileText className="h-5 w-5 shrink-0 text-rose-500" />
-            <span className="flex-1 font-semibold text-brand-navy">Question Paper</span>
-            <SquareArrowOutUpRight className="h-4 w-4 shrink-0 text-slate-300" />
-          </button>
-          <button className="flex w-full items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 text-left transition-colors hover:border-emerald-200 hover:bg-emerald-50">
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500" />
-            <span className="flex-1 font-semibold text-brand-navy">Mark Scheme</span>
-            <SquareArrowOutUpRight className="h-4 w-4 shrink-0 text-slate-300" />
-          </button>
+          {documents?.qp ? (
+            <a
+              href={documents.qp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 text-left transition-colors hover:border-rose-200 hover:bg-rose-50"
+            >
+              <FileText className="h-5 w-5 shrink-0 text-rose-500" />
+              <span className="flex-1 font-semibold text-brand-navy">Question Paper</span>
+              <SquareArrowOutUpRight className="h-4 w-4 shrink-0 text-slate-300" />
+            </a>
+          ) : (
+            <div className="flex w-full items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 opacity-50">
+              <FileX className="h-5 w-5 shrink-0 text-slate-400" />
+              <span className="flex-1 font-semibold text-slate-400">Question Paper not available</span>
+            </div>
+          )}
+          {documents?.ms ? (
+            <a
+              href={documents.ms}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 text-left transition-colors hover:border-emerald-200 hover:bg-emerald-50"
+            >
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500" />
+              <span className="flex-1 font-semibold text-brand-navy">Mark Scheme</span>
+              <SquareArrowOutUpRight className="h-4 w-4 shrink-0 text-slate-300" />
+            </a>
+          ) : (
+            <div className="flex w-full items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 opacity-50">
+              <FileX className="h-5 w-5 shrink-0 text-slate-400" />
+              <span className="flex-1 font-semibold text-slate-400">Mark Scheme not available</span>
+            </div>
+          )}
         </div>
 
         <div className="p-6 pt-4">

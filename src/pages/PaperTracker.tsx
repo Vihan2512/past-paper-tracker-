@@ -12,6 +12,7 @@ import {
 } from "../lib/pastPapersGrid";
 import PaperCellModal from "../components/papertracker/PaperCellModal";
 import LogEntryModal from "../components/papertracker/LogEntryModal";
+import { getPaperDocuments } from "../lib/paperDocuments";
 
 interface Selected {
   column: GridColumn;
@@ -200,6 +201,12 @@ export default function PaperTracker() {
           column={cellModal.column}
           session={cellModal.session}
           year={cellModal.year}
+          documents={getPaperDocuments(
+            subject.code,
+            cellModal.year,
+            cellModal.session,
+            cellModal.column.variantCode
+          )}
           onClose={() => setCellModal(null)}
           onLog={() => {
             setLogModal(cellModal);

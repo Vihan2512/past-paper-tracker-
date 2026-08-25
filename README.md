@@ -90,18 +90,31 @@ subject with no code match falls back to a generic Paper 1/2/Component 3/Paper 4
 Paper Tracker's grid columns are the subject's *selected* papers (`gridPapersFor` in
 `src/lib/pastPapersGrid.ts`) × 3 regional variants, using the same paper+variant numbering
 convention as the rest of the app (e.g. "22" = Paper 2 Variant 2); Feb/March only offers
-variant 2, matching real Cambridge session availability. Question Paper / Mark Scheme links in
-the cell popover are intentionally inert placeholders — no document source is wired up yet.
-Grade thresholds are entered manually per paper (no external boundary-fetch source is
-connected; "Re-fetch" just restores the last saved values) and persist to `localStorage` via
-`AppDataContext`'s `gradeThresholds`.
+variant 2, matching real Cambridge session availability. Grade thresholds are entered manually
+per paper (no external boundary-fetch source is connected; "Re-fetch" just restores the last
+saved values) and persist to `localStorage` via `AppDataContext`'s `gradeThresholds`.
+
+**Real documents — Physics (0625) only, 2022–2026.** Question Paper / Mark Scheme links in the
+cell popover are backed by real files for Physics: `public/papers/0625/<year>/*.pdf` (256 PDFs
+supplied by the user, Feb/March, May/June and Oct/Nov sessions 2022–2025, plus 2026 up to
+May/June since Oct/Nov 2026 hasn't happened yet) served as-is by Vite as static assets.
+`src/lib/paperDocuments.generated.ts` is a generated lookup table (`code -> year -> session ->
+variantCode -> {qp, ms}`) built by scanning that folder and parsing filenames like
+`0625_22_Summer_2024_QP.pdf`; `src/lib/paperDocuments.ts` wraps it with `getPaperDocuments()`.
+`PaperCellModal` renders a real clickable link when a document exists for that cell, and a
+muted "not available" state otherwise (every other subject, and Physics years/sessions outside
+2022–2026, currently fall into the latter). To add more subjects or years, drop PDFs into
+`public/papers/<code>/<year>/` following the same `<code>_<variant><zone>_<Spring|Summer|
+Winter>_<year>_<QP|MS>.pdf` naming convention, then re-run the same scan-and-generate script
+used to build `paperDocuments.generated.ts`.
 
 ## Known gaps / next steps
 
 - **Real Google OAuth + accounts backend** — registration/login are currently mocked
   client-side (see above).
-- **Paper Tracker documents** — Question Paper / Mark Scheme links are placeholder UI with no
-  real files/URLs behind them yet.
+- **Paper Tracker documents** — real for Physics (0625) 2022–2026 only; every other subject
+  (and Physics outside that range) still shows the "not available" placeholder state until
+  more PDFs are supplied.
 - **Grade thresholds** — manually entered per paper; there's no real source to auto-fetch
   official grade boundaries from.
 - **Syllabus sub-topic and paper-structure accuracy** — both compiled from general knowledge +
