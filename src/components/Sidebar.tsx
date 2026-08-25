@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
+  LayoutGrid,
   FileText,
   BookOpen,
   CalendarRange,
@@ -15,6 +16,7 @@ import { useAuth } from "../context/AuthContext";
 
 const NAV_ITEMS = [
   { to: "/app/performance", label: "Performance", icon: LayoutDashboard },
+  { to: "/app/paper-tracker", label: "Paper Tracker", icon: LayoutGrid },
   { to: "/app/log-paper", label: "Log Past Paper", icon: FileText },
   { to: "/app/subjects", label: "Manage Subjects", icon: BookOpen },
   { to: "/app/syllabus", label: "Syllabus", icon: CalendarRange },

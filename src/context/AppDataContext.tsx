@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { LoggedPaper, PlannerTask, Profile, Subject, SyllabusTopic } from "../lib/types";
+import type { GradeThresholds, LoggedPaper, PlannerTask, Profile, Subject, SyllabusTopic } from "../lib/types";
 import { loadState, saveState, makeId } from "../lib/storage";
 import { buildSyllabusTopics, papersForSubject } from "../lib/seed";
 
@@ -23,6 +23,9 @@ interface AppDataValue {
 
   syllabus: Record<string, SyllabusTopic[]>;
   toggleTopic: (subjectId: string, topicId: string) => void;
+
+  gradeThresholds: Record<string, GradeThresholds>;
+  updateGradeThresholds: (key: string, thresholds: GradeThresholds) => void;
 
   profile: Profile;
   updateProfile: (patch: Partial<Profile>) => void;
@@ -84,12 +87,16 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     loadState("syllabus", {} as Record<string, SyllabusTopic[]>)
   );
   const [profile, setProfile] = useState<Profile>(() => loadState("profile", defaultProfile));
+  const [gradeThresholds, setGradeThresholds] = useState<Record<string, GradeThresholds>>(() =>
+    loadState("gradeThresholds", {} as Record<string, GradeThresholds>)
+  );
 
   useEffect(() => saveState("subjects", subjects), [subjects]);
   useEffect(() => saveState("loggedPapers", loggedPapers), [loggedPapers]);
   useEffect(() => saveState("tasks", tasks), [tasks]);
   useEffect(() => saveState("syllabus", syllabus), [syllabus]);
   useEffect(() => saveState("profile", profile), [profile]);
+  useEffect(() => saveState("gradeThresholds", gradeThresholds), [gradeThresholds]);
 
   const value = useMemo<AppDataValue>(
     () => ({
@@ -125,10 +132,14 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
           return { ...prev, [subjectId]: toggleInTree(tree, topicId) };
         }),
 
+      gradeThresholds,
+      updateGradeThresholds: (key, thresholds) =>
+        setGradeThresholds((prev) => ({ ...prev, [key]: thresholds })),
+
       profile,
       updateProfile: (patch) => setProfile((prev) => ({ ...prev, ...patch })),
     }),
-    [subjects, loggedPapers, tasks, syllabus, profile]
+    [subjects, loggedPapers, tasks, syllabus, gradeThresholds, profile]
   );
 
   return <AppDataContext.Provider value={value}>{children}</AppDataContext.Provider>;

@@ -6,6 +6,7 @@ import ChooseSubjects from "./pages/onboarding/ChooseSubjects";
 import ChoosePapers from "./pages/onboarding/ChoosePapers";
 import AppLayout from "./layouts/AppLayout";
 import Performance from "./pages/Performance";
+import PaperTracker from "./pages/PaperTracker";
 import LogPaper from "./pages/LogPaper";
 import ManageSubjects from "./pages/ManageSubjects";
 import Syllabus from "./pages/Syllabus";
@@ -43,6 +44,7 @@ export default function App() {
       <Route path="/app" element={<RequireOnboarded />}>
         <Route index element={<Navigate to="performance" replace />} />
         <Route path="performance" element={<Performance />} />
+        <Route path="paper-tracker" element={<PaperTracker />} />
         <Route path="log-paper" element={<LogPaper />} />
         <Route path="subjects" element={<ManageSubjects />} />
         <Route path="syllabus" element={<Syllabus />} />

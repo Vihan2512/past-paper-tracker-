@@ -39,7 +39,14 @@ export interface LoggedPaper {
   totalMarks: number;
   timeTakenSeconds: number | null;
   wrongQuestions: WrongQuestion[];
+  notes?: string;
 }
+
+export type GradeLetter = "A*" | "A" | "B" | "C" | "D" | "E" | "F" | "G";
+
+// Grade boundaries as a percentage, per paper. Keyed in AppDataContext by
+// `${subjectId}:${paperId}`. A blank/undefined value means "not set".
+export type GradeThresholds = Partial<Record<GradeLetter, string>>;
 
 export type TaskPriority = "High" | "Medium" | "Low";
 export type TaskType =
