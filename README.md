@@ -94,27 +94,30 @@ variant 2, matching real Cambridge session availability. Grade thresholds are en
 per paper (no external boundary-fetch source is connected; "Re-fetch" just restores the last
 saved values) and persist to `localStorage` via `AppDataContext`'s `gradeThresholds`.
 
-**Real documents — Physics (0625) only, 2022–2026.** Question Paper / Mark Scheme links in the
-cell popover are backed by real files for Physics: `public/papers/0625/<year>/*.pdf` (256 PDFs
-supplied by the user, Feb/March, May/June and Oct/Nov sessions 2022–2025, plus 2026 up to
-May/June since Oct/Nov 2026 hasn't happened yet) served as-is by Vite as static assets.
-`src/lib/paperDocuments.generated.ts` is a generated lookup table (`code -> year -> session ->
-variantCode -> {qp, ms}`) built by scanning that folder and parsing filenames like
-`0625_22_Summer_2024_QP.pdf`; `src/lib/paperDocuments.ts` wraps it with `getPaperDocuments()`.
-`PaperCellModal` renders a real clickable link when a document exists for that cell, and a
-muted "not available" state otherwise (every other subject, and Physics years/sessions outside
-2022–2026, currently fall into the latter). To add more subjects or years, drop PDFs into
-`public/papers/<code>/<year>/` following the same `<code>_<variant><zone>_<Spring|Summer|
-Winter>_<year>_<QP|MS>.pdf` naming convention, then re-run the same scan-and-generate script
-used to build `paperDocuments.generated.ts`.
+**Real documents, linked externally — no PDFs hosted in this repo.** Question Paper / Mark
+Scheme links in the cell popover point straight at bestexamhelp.com, which already mirrors
+Cambridge's past papers. `src/lib/paperDocuments.ts`'s `getPaperDocuments()` builds each URL
+from Cambridge's own official filename convention (`<code>_<session-letter><yy>_<qp|ms>_
+<variant>.pdf`, e.g. `0580_s25_qp_22.pdf`) plus bestexamhelp.com's folder structure
+(`/exam/cambridge-igcse/<subject-slug>-<code>/<year>/<filename>.pdf`) - no file storage,
+download, or generation step needed. The Mathematics (0580) slug is confirmed: the user
+checked both a question paper and mark scheme URL directly against the live site and this
+formula reproduces them exactly. bestexamhelp.com is blocked from this sandbox's network like
+most external sites here, so no other subject's slug could be checked the same way - every
+other entry in `SUBJECT_SLUGS` is a best-effort guess (lowercased, hyphenated subject name)
+and may 404 for some subjects/years/variants. If a link is wrong for a subject you use, open
+bestexamhelp.com, find the real slug, and it's a one-line fix in that map. An earlier version
+of this self-hosted the PDFs under `public/papers/` instead; that added ~85MB to the repo for
+no benefit once a working external source was confirmed, so it was removed.
 
 ## Known gaps / next steps
 
 - **Real Google OAuth + accounts backend** — registration/login are currently mocked
   client-side (see above).
-- **Paper Tracker documents** — real for Physics (0625) 2022–2026 only; every other subject
-  (and Physics outside that range) still shows the "not available" placeholder state until
-  more PDFs are supplied.
+- **Paper Tracker documents** — links are generated formulaically for every subject/year, not
+  verified file-by-file; only the Mathematics (0580) slug is confirmed against the live
+  bestexamhelp.com site. A wrong subject slug means every link for that subject 404s until
+  it's corrected (see above).
 - **Grade thresholds** — manually entered per paper; there's no real source to auto-fetch
   official grade boundaries from.
 - **Syllabus sub-topic and paper-structure accuracy** — both compiled from general knowledge +
